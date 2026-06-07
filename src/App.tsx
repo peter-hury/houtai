@@ -1,6 +1,8 @@
-import { css } from '@emotion/react';
-
+import { Button } from 'antd';
 
 export default function App() {
-  return <div css={css({ color: 'red', fontSize: '20px' })}>App</div>;
+
+  return <div>
+    <Button type='primary'>App</Button>
+  </div>;
 }

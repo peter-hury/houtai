@@ -1,26 +1,68 @@
 {
   "compilerOptions": {
+    // 指定增量编译的缓存文件路径，用于加速后续编译
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    
+    // 编译目标：将 TypeScript 代码转换为 ES2023 标准的 JavaScript
     "target": "es2023",
+    
+    // 包含的类型定义库：ES2023 标准库 + DOM API（浏览器环境）
     "lib": ["ES2023", "DOM"],
+    
+    // 模块系统：使用最新的 ES 模块标准
     "module": "esnext",
+    
+    // 额外引入的类型定义：vite/client 提供 Vite 特有的类型支持（如 import.meta.env）
     "types": ["vite/client"],
+    
+    // 跳过第三方库声明文件（.d.ts）的类型检查，提升编译速度
     "skipLibCheck": true,
+    
+    "baseUrl": ".",
 
-    /* Bundler mode */
+    "paths": {
+      "@modules/*": ["./modules/*"],
+      "@src/*": ["./src/*"]
+    },
+
+/* Bundler mode - 打包器模式配置 */
+    
+    // 模块解析策略：使用 bundler 模式，适配 Vite/Rollup 等现代打包工具
     "moduleResolution": "bundler",
+    
+    // 允许导入 .ts/.tsx 文件时不写扩展名（如 import './App' 而非 './App.tsx'）
     "allowImportingTsExtensions": true,
+    
+    // 严格保持 import/export 语法不变，不进行转换
     "verbatimModuleSyntax": true,
+    
+    // 强制将所有文件视为模块，即使没有 import/export
     "moduleDetection": "force",
+    
+    // 不生成编译输出文件（.js），由 Vite 负责构建
     "noEmit": true,
+    
+    // JSX 处理方式：使用 React 17+ 的新 JSX 转换（无需导入 React）
     "jsx": "react-jsx",
+    
+    // 指定 JSX 运行时库：使用 @emotion/react 处理 CSS-in-JS
     "jsxImportSource": "@emotion/react",
 
-    /* Linting */
+/* Linting - 代码质量检查 */
+    
+    // 报错：检测到未使用的局部变量
     "noUnusedLocals": true,
+    
+    // 报错：检测到未使用的函数参数
     "noUnusedParameters": true,
+    
+    // 只允许使用可以被完全擦除的语法（确保与旧版 TS 兼容）
     "erasableSyntaxOnly": true,
+    
+    // 报错：switch 语句中 case 分支缺少 break/return
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  
+  // 包含的文件目录：src 源代码 + modules 业务模块
+  "include": ["src", "modules"]
 }
