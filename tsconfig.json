@@ -1,0 +1,22 @@
+{
+  "files": [],
+  "compilerOptions": {
+    "target": "ES2020",           // 编译目标
+    "module": "ESNext",           // 模块系统
+    "lib": ["DOM", "ES2020"],     // 包含的类型定义库
+    "jsx": "react-jsx",           // JSX 处理方式
+    "strict": true,               // 启用所有严格类型检查
+    "esModuleInterop": true,      // 允许默认导入 CommonJS 模块
+    "skipLibCheck": true,         // 跳过声明文件检查
+    "forceConsistentCasingInFileNames": true, // 强制文件名大小写一致
+    "moduleResolution": "bundler", // 模块解析策略
+    "resolveJsonModule": true,    // 允许导入 JSON 文件
+    "isolatedModules": true,      // 每个文件作为独立模块处理
+    "noEmit": true,                // 不输出编译文件（Vite 项目常用）
+    "jsxImportSource": "@emotion/react"
+  },
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}
