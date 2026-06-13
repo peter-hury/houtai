@@ -9,8 +9,7 @@ export const LoginContainer = styled.div({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    // backgroundImage: 'url("@src/assets/1.jpg") repeat',
+    background: `url(/image/1.jpg) center/cover no-repeat`,
 
     ".loginStyle": {
         width: '400px',

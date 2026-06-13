@@ -1,3 +1,4 @@
+import Error from "@modules/Error/Error";
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 
@@ -8,6 +9,8 @@ const Login = lazy(()=>import('@modules/Login/Login'))
 //实现页面懒加载
 export const routes = createBrowserRouter([
     // { path: '/', element: <App /> },
-    { path: '/', element: <Home /> },
-    { path: '/login', element: <Login /> }
+    { path: '/', element: <Login /> },
+    { path: '*', element: <Error /> },
+    { path: '/login', element: <Login /> },
+    { path: '/Home/:username/:password', element: <Home /> }
 ])
