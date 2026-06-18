@@ -1,0 +1,4 @@
+allowBuilds:
+  skia-canvas: set this to true or false
+minimumReleaseAgeExclude:
+  - pnpm@11.8.0

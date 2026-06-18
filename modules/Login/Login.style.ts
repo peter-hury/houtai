@@ -32,11 +32,9 @@ export const LoginContainer = styled.div({
     },
 
     ".loginButton": {
-        width: '100%',
-        height: '40px',
-        fontSize: '16px',
-        fontWeight: 'bold',
-        // marginBottom: '30px',
+        display: 'flex',
+        justifyContent: 'center',
+        gap: '2rem',
     }
 
 

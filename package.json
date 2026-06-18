@@ -11,9 +11,12 @@
     "dev:3000": "vite --port 3000"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.2.5",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "antd": "^6.4.3",
+    "crypto-js": "^4.2.0",
+    "pnpm": "^11.8.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.17.0",
