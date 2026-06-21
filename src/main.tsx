@@ -1,11 +1,9 @@
 import { createRoot } from 'react-dom/client'
-import { routes } from "@src/router/route.tsx";
-import { RouterProvider } from 'react-router-dom';
+import { Routes } from "@src/router/Route";
 
 //公用css
 import "antd"
 
 createRoot(document.getElementById('root')!).render(
-    <RouterProvider router={routes}>
-    </RouterProvider>
+    <Routes />
 )

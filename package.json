@@ -21,7 +21,8 @@
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.17.0",
     "react-spring": "^10.0.4",
-    "valtio": "^2.3.2"
+    "valtio": "^2.3.2",
+    "zustand": "^5.0.14"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

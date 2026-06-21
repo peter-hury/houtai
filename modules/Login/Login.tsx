@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { cryptoHooks } from "@src/share/hooks/cryptoJs";
 import Captcha from "@src/share/hooks/Captcha";
+import { useDateStore } from "@src/store/store";
 
 export default function Login() {
     const navigate = useNavigate();
@@ -11,10 +12,23 @@ export default function Login() {
     const [checkValue, setCheckValue] = useState(false);
     const token = localStorage.getItem('token');
     const [code, setCode] = useState('');
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const {fetchMenuData, setIsAuth} = useDateStore.getState();
 
     useEffect(() => {
-        token ? navigate('/Home', { replace: true }) : navigate('/login', { replace: true });
+        if (token) {
+            navigate('/home', { replace: true })
+        } else {
+            navigate('/login', { replace: true });
+        }
+        // token ? navigate('/home', { replace: true }) : navigate('/login', { replace: true });
     }, [token]);
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            fetchMenuData()
+        }
+    }, [isAuthenticated])
 
     async function onFinish() {
         const values = await form.validateFields();
@@ -25,16 +39,18 @@ export default function Login() {
         // console.log('indeEncrypted', indeEncrypted);
         localStorage.setItem('token', inEncrypted);
         try {
-            navigate(`/Home/${values[1]}/${values[2]}`, { replace: true });
             message.success("登录密码发送成功");
             message.success("登录成功！");
+            navigate('/home', { replace: true });
+            setIsAuthenticated(true)
+            setIsAuth(true)
         } catch (error) {
             message.error('登录失败')
         }
     }
 
     // 获取生成的验证码
-    function getCaptcha (code:string) {
+    function getCaptcha(code: string) {
         console.log(code);
     };
 
